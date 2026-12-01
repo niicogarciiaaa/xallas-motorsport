@@ -1255,7 +1255,7 @@ a:hover { color: var(--green-100); }
   text-transform: uppercase;
   color: var(--text-muted);
 }
-.carrera__nombre { font-size: clamp(1.7rem, 3.4vw, 2.4rem); }
+.carrera__nombre { font-size: clamp(1.7rem, 3.4vw, 2.4rem); text-wrap: balance; }
 /* Enlace a la crónica de la carrera en prensa (web externa) */
 .carrera__noticia {
   display: inline-flex;
@@ -1328,6 +1328,14 @@ a:hover { color: var(--green-100); }
 /* El original mide 1024; sin este tope la rejilla lo estiraba a ~1130 y el
    texto del cartel perdía nitidez por ampliarlo. */
 .podio { max-width: 1024px; }
+/* En las fichas con el cartel a todo el ancho (Le Mans, Spa) el cartel va
+   centrado y todo lo demás con él: el texto empieza y los resultados
+   terminan en sus bordes, y las fotos van debajo al mismo ancho. La raya de
+   arriba sigue a todo el ancho; el trazo verde, donde empieza el texto. */
+.carrera:has(> .podio) > .podio { display: block; margin-inline: auto; }
+.carrera:has(> .podio) .carrera__cabecera { padding-inline: max(0px, calc((100% - 1024px) / 2)); }
+.carrera:has(> .podio) .carrera__cabecera::before { left: max(0px, calc((100% - 1024px) / 2)); }
+.carrera:has(> .podio) .tira { max-width: 1024px; margin-inline: auto; }
 
 /* Mosaico: cartel cuadrado a la izquierda y dos fotos apiladas a la derecha.
    Manda el cartel: con contain: size las fotos no aportan su alto natural,
@@ -1404,6 +1412,14 @@ a:hover { color: var(--green-100); }
   transition: border-color .35s var(--ease);
 }
 .tira__foto:hover img { border-color: var(--green-600); }
+/* Con solo tres fotos y pantalla ancha no hace falta deslizar: van enteras
+   en fila, con el mismo pie y el mismo recorte 2:1 que la tira. En estrecho
+   cada una quedaría diminuta, así que ahí vuelve a ser la tira normal. */
+@media (min-width: 941px) {
+  .tira--fila { overflow: visible; padding-bottom: 0; }
+  .tira--fila .tira__foto { flex: 1 1 0; min-width: 0; }
+  .tira--fila + .tira__pista { display: none; }
+}
 .tira__foto figcaption,
 .mosaico__foto figcaption {
   display: flex;
